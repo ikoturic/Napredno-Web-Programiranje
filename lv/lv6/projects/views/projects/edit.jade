@@ -1,0 +1,35 @@
+extends ../layout
+
+block content
+    h1= title
+    form(action='/projects/#{project._id}/edit', method='post', enctype='application/x-www-form-urlencoded')
+        input(type='hidden', name='_method', value='PUT')
+        
+        p 
+            label(for="naziv") Naziv projekta:
+            br
+            input#inputNaziv(type="text", value=project.naziv, name="naziv", required)
+        p 
+            label(for="opis") Opis projekta:
+            br
+            textarea#inputOpis(name="opis", rows="4", cols="50")= project.opis
+        p 
+            label(for="cijena") Cijena projekta (€):
+            br
+            input#inputCijena(type="number", step="0.01", value=project.cijena, name="cijena")
+        p 
+            label(for="obavljeniPoslovi") Obavljeni poslovi:
+            br
+            textarea#inputObavljeniPoslovi(name="obavljeniPoslovi", rows="3", cols="50")= project.obavljeniPoslovi
+        p 
+            label(for="datumPocetka") Datum početka:
+            br
+            input#inputDatumPocetka(type="date", value=project.datumPocetka ? project.datumPocetka.toISOString().split('T')[0] : '', name="datumPocetka")
+        p 
+            label(for="datumZavrsetka") Datum završetka:
+            br
+            input#inputDatumZavrsetka(type="date", value=project.datumZavrsetka ? project.datumZavrsetka.toISOString().split('T')[0] : '', name="datumZavrsetka")
+        p
+            button(type="submit") Spremi promjene
+            |  
+            a(href='/projects/#{project._id}') Odustani

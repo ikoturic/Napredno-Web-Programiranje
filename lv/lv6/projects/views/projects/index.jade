@@ -1,0 +1,32 @@
+extends ../layout
+
+block content
+    h1= title
+    p
+        a(href='/projects/new') Dodaj novi projekt
+    if projects.length === 0
+        p Nema unesenih projekata.
+    else
+        table(border='1', cellpadding='10')
+            thead
+                tr
+                    th Naziv
+                    th Cijena
+                    th Datum početka
+                    th Datum završetka
+                    th Akcije
+            tbody
+                each project in projects
+                    tr
+                        td= project.naziv
+                        td= project.cijena ? project.cijena + ' €' : 'N/A'
+                        td= project.datumPocetka ? project.datumPocetka.toLocaleDateString() : 'N/A'
+                        td= project.datumZavrsetka ? project.datumZavrsetka.toLocaleDateString() : 'N/A'
+                        td
+                            a(href='/projects/#{project._id}') Detalji
+                            |  | 
+                            a(href='/projects/#{project._id}/edit') Uredi
+                            |  | 
+                            form(action='/projects/#{project._id}/edit', method='post', enctype='application/x-www-form-urlencoded', style='display:inline')
+                                input(type='hidden', value='DELETE', name='_method')
+                                button(type='submit', onclick="return confirm('Jeste li sigurni?')") Obriši

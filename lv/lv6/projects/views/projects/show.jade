@@ -1,0 +1,78 @@
+extends ../layout
+
+block content
+    h1 Detalji projekta
+    
+    h2= project.naziv
+    
+    div
+        p
+            strong Opis: 
+            | #{project.opis || 'N/A'}
+        p
+            strong Cijena: 
+            | #{project.cijena ? project.cijena + ' €' : 'N/A'}
+        p
+            strong Obavljeni poslovi: 
+            | #{project.obavljeniPoslovi || 'N/A'}
+        p
+            strong Datum početka: 
+            | #{project.datumPocetka ? project.datumPocetka.toLocaleDateString() : 'N/A'}
+        p
+            strong Datum završetka: 
+            | #{project.datumZavrsetka ? project.datumZavrsetka.toLocaleDateString() : 'N/A'}
+    
+    hr
+    
+    h3 Članovi projektnog tima
+    
+    if project.clanoviTima && project.clanoviTima.length > 0
+        table(border='1', cellpadding='10')
+            thead
+                tr
+                    th Ime
+                    th Prezime
+                    th Uloga
+                    th Email
+                    th Akcije
+            tbody
+                each member in project.clanoviTima
+                    tr
+                        td= member.ime
+                        td= member.prezime
+                        td= member.uloga
+                        td= member.email
+                        td
+                            form(action='/projects/#{project._id}/members/#{member._id}', method='post', enctype='application/x-www-form-urlencoded', style='display:inline')
+                                input(type='hidden', value='DELETE', name='_method')
+                                button(type='submit', onclick="return confirm('Jeste li sigurni?')") Ukloni
+    else
+        p Nema dodanih članova tima.
+    
+    h4 Dodaj novog člana tima
+    form(action='/projects/#{project._id}/members', method='post')
+        p
+            label(for="ime") Ime:
+            br
+            input(type="text", name="ime", required)
+        p
+            label(for="prezime") Prezime:
+            br
+            input(type="text", name="prezime", required)
+        p
+            label(for="uloga") Uloga:
+            br
+            input(type="text", name="uloga", placeholder="npr. Developer, Designer")
+        p
+            label(for="email") Email:
+            br
+            input(type="email", name="email")
+        p
+            button(type="submit") Dodaj člana
+    
+    hr
+    
+    p
+        a(href='/projects/#{project._id}/edit') Uredi projekt
+        |  | 
+        a(href='/projects') Natrag na listu projekata

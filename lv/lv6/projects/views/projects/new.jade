@@ -1,0 +1,33 @@
+extends ../layout
+
+block content
+    h1= title
+    form#formAddProject(name="addproject", method="post", action="/projects")
+        p 
+            label(for="naziv") Naziv projekta:
+            br
+            input#inputNaziv(type="text", placeholder="Naziv projekta", name="naziv", required)
+        p 
+            label(for="opis") Opis projekta:
+            br
+            textarea#inputOpis(name="opis", rows="4", cols="50", placeholder="Opis projekta")
+        p 
+            label(for="cijena") Cijena projekta (€):
+            br
+            input#inputCijena(type="number", step="0.01", placeholder="npr. 5000", name="cijena")
+        p 
+            label(for="obavljeniPoslovi") Obavljeni poslovi:
+            br
+            textarea#inputObavljeniPoslovi(name="obavljeniPoslovi", rows="3", cols="50", placeholder="Opis obavljenih poslova")
+        p 
+            label(for="datumPocetka") Datum početka:
+            br
+            input#inputDatumPocetka(type="date", name="datumPocetka")
+        p 
+            label(for="datumZavrsetka") Datum završetka:
+            br
+            input#inputDatumZavrsetka(type="date", name="datumZavrsetka")
+        p
+            button#btnSubmit(type="submit") Dodaj projekt
+            |  
+            a(href='/projects') Odustani
