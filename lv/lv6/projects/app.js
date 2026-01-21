@@ -3,13 +3,18 @@ var express = require('express'),
     favicon = require('serve-favicon'),
     logger = require('morgan'),
     cookieParser = require('cookie-parser'),
-    bodyParser = require('body-parser');
+    bodyParser = require('body-parser'),
+    session = require('express-session'),
+    MongoStore = require('connect-mongo');
 
-var db = require('./model/db'),
-    project = require('./model/projects');
+require('dotenv').config();
+
+var db = require('./model/db');
 
 var routes = require('./routes/index'),
-    projects = require('./routes/projects');
+    projects = require('./routes/projects'),
+    auth = require('./routes/auth'),
+    authMiddleware = require('./middleware/auth');
 
 var app = express();
 
@@ -23,9 +28,28 @@ app.use(logger('dev'));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(cookieParser());
+
+// Session middleware
+app.use(session({
+    secret: process.env.SESSION_SECRET || 'projects-app-secret-key-2026',
+    resave: false,
+    saveUninitialized: false,
+    store: MongoStore.create({ 
+        mongoUrl: process.env.MONGODB_URI || 'mongodb://localhost/projects',
+        touchAfter: 24 * 3600 // lazy session update
+    }),
+    cookie: {
+        maxAge: 1000 * 60 * 60 * 24 // 24 hours
+    }
+}));
+
+// User locals middleware
+app.use(authMiddleware.setUserLocals);
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', routes);
+app.use('/auth', auth);
 app.use('/projects', projects);
 
 // catch 404 and forward to error handler

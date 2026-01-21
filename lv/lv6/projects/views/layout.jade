@@ -4,4 +4,14 @@ html
     title= title
     link(rel='stylesheet', href='/stylesheets/style.css')
   body
+    if isLoggedIn
+      nav(style='background: #333; padding: 10px; margin-bottom: 20px;')
+        a(href='/projects', style='color: white; margin-right: 15px;') Svi projekti
+        a(href='/projects/moji-projekti', style='color: white; margin-right: 15px;') Moji projekti
+        a(href='/projects/clan-projekata', style='color: white; margin-right: 15px;') Član projekata
+        a(href='/projects/arhiva', style='color: white; margin-right: 15px;') Arhiva
+        span(style='color: white; margin-left: 20px; margin-right: 15px;') 
+          | Pozdrav, #{currentUser.ime}!
+        a(href='/auth/logout', style='color: #ff6b6b;') Odjava
+    
     block content

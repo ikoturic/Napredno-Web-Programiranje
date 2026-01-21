@@ -5,6 +5,9 @@ block content
     
     h2= project.naziv
     
+    if project.arhiviran
+        p(style='color: gray; font-weight: bold;') ⚠ Ovaj projekt je arhiviran
+    
     div
         p
             strong Opis: 
@@ -21,6 +24,9 @@ block content
         p
             strong Datum završetka: 
             | #{project.datumZavrsetka ? project.datumZavrsetka.toLocaleDateString() : 'N/A'}
+        p
+            strong Voditelj projekta: 
+            | #{project.voditelj ? project.voditelj.ime + ' ' + project.voditelj.prezime : 'N/A'}
     
     hr
     
@@ -32,47 +38,37 @@ block content
                 tr
                     th Ime
                     th Prezime
-                    th Uloga
                     th Email
-                    th Akcije
             tbody
                 each member in project.clanoviTima
                     tr
                         td= member.ime
                         td= member.prezime
-                        td= member.uloga
                         td= member.email
-                        td
-                            form(action='/projects/#{project._id}/members/#{member._id}', method='post', enctype='application/x-www-form-urlencoded', style='display:inline')
-                                input(type='hidden', value='DELETE', name='_method')
-                                button(type='submit', onclick="return confirm('Jeste li sigurni?')") Ukloni
     else
         p Nema dodanih članova tima.
     
-    h4 Dodaj novog člana tima
-    form(action='/projects/#{project._id}/members', method='post')
-        p
-            label(for="ime") Ime:
-            br
-            input(type="text", name="ime", required)
-        p
-            label(for="prezime") Prezime:
-            br
-            input(type="text", name="prezime", required)
-        p
-            label(for="uloga") Uloga:
-            br
-            input(type="text", name="uloga", placeholder="npr. Developer, Designer")
-        p
-            label(for="email") Email:
-            br
-            input(type="email", name="email")
-        p
-            button(type="submit") Dodaj člana
-    
     hr
     
+    if isMember && !isLeader
+        h4 Uredi obavljene poslove (dostupno samo članovima)
+        form(action='/projects/#{project._id}/obavljeni-poslovi', method='post', enctype='application/x-www-form-urlencoded')
+            input(type='hidden', name='_method', value='PUT')
+            p
+                label(for="obavljeniPoslovi") Obavljeni poslovi:
+                br
+                textarea#inputObavljeniPoslovi(name="obavljeniPoslovi", rows="3", cols="50")= project.obavljeniPoslovi
+            p
+                button(type="submit") Spremi
+        hr
+    
+    if isLeader
+        p
+            a(href='/projects/#{project._id}/edit') Uredi projekt
+            |  | 
+            form(action='/projects/#{project._id}/arhiviraj', method='post', enctype='application/x-www-form-urlencoded', style='display:inline')
+                input(type='hidden', value='PUT', name='_method')
+                button(type='submit', onclick="return confirm('Arhivirati projekt?')") Arhiviraj
+    
     p
-        a(href='/projects/#{project._id}/edit') Uredi projekt
-        |  | 
         a(href='/projects') Natrag na listu projekata

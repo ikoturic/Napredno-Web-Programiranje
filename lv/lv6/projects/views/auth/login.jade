@@ -1,0 +1,23 @@
+extends ../layout
+
+block content
+  h1= title
+  
+  if error
+    p.error(style="color: red; font-weight: bold;")= error
+  
+  form(method="post", action="/auth/login")
+    div
+      label(for="username") Korisničko ime:
+      input(type="text", name="username", id="username", required)
+    
+    div
+      label(for="password") Lozinka:
+      input(type="password", name="password", id="password", required)
+    
+    div
+      button(type="submit") Prijavi se
+  
+  p 
+    | Nemaš račun? 
+    a(href="/auth/register") Registriraj se

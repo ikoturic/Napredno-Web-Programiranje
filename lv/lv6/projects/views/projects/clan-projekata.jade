@@ -1,0 +1,28 @@
+extends ../layout
+
+block content
+    h1= title
+    if projects.length === 0
+        p Niste član nijednog projekta.
+    else
+        table(border='1', cellpadding='10')
+            thead
+                tr
+                    th Naziv
+                    th Voditelj
+                    th Cijena
+                    th Datum početka
+                    th Datum završetka
+                    th Akcije
+            tbody
+                each project in projects
+                    tr
+                        td= project.naziv
+                        td= project.voditelj ? project.voditelj.ime + ' ' + project.voditelj.prezime : 'N/A'
+                        td= project.cijena ? project.cijena + ' €' : 'N/A'
+                        td= project.datumPocetka ? project.datumPocetka.toLocaleDateString() : 'N/A'
+                        td= project.datumZavrsetka ? project.datumZavrsetka.toLocaleDateString() : 'N/A'
+                        td
+                            a(href='/projects/#{project._id}') Detalji
+                            |  | 
+                            a(href='/projects/#{project._id}/uredi-obavljene-poslove') Uredi obavljene poslove

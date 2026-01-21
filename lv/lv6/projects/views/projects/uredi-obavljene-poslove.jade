@@ -1,0 +1,22 @@
+extends ../layout
+
+block content
+    h1 Uredi obavljene poslove
+    
+    p
+        a(href='/projects/#{project._id}') Natrag na projekt
+    
+    h2= project.naziv
+    
+    form(action='/projects/#{project._id}/obavljeni-poslovi', method='post', enctype='application/x-www-form-urlencoded')
+        input(type='hidden', name='_method', value='PUT')
+        
+        p 
+            label(for="obavljeniPoslovi") Obavljeni poslovi:
+            br
+            textarea#inputObavljeniPoslovi(name="obavljeniPoslovi", rows="8", cols="60")= project.obavljeniPoslovi
+        
+        p
+            button(type="submit") Spremi promjene
+            |  
+            a(href='/projects/#{project._id}') Odustani

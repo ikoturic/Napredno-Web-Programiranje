@@ -3,7 +3,13 @@ var router = express.Router();
 
 /* GET home page. */
 router.get('/', function(req, res, next) {
-  res.render('index', { title: 'Upravljanje Projektima' });
+  // Ako je korisnik prijavljen, preusmjeri na projekte
+  if (req.session && req.session.userId) {
+    res.redirect('/projects');
+  } else {
+    // Inače prikaži početnu stranicu sa linkovima za login/register
+    res.redirect('/auth/login');
+  }
 });
 
 module.exports = router;

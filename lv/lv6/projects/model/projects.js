@@ -7,12 +7,23 @@ var projectSchema = new mongoose.Schema({
   obavljeniPoslovi: String,
   datumPocetka: { type: Date, default: Date.now },
   datumZavrsetka: Date,
+  voditelj: { 
+    type: mongoose.Schema.Types.ObjectId, 
+    ref: 'User',
+    required: true 
+  },
   clanoviTima: [{
-    ime: String,
-    prezime: String,
-    uloga: String,
-    email: String
-  }]
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User'
+  }],
+  arhiviran: { 
+    type: Boolean, 
+    default: false 
+  },
+  createdAt: { 
+    type: Date, 
+    default: Date.now 
+  }
 });
 
 mongoose.model('Project', projectSchema);

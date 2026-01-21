@@ -2,6 +2,10 @@ extends ../layout
 
 block content
     h1= title
+    
+    p
+        a(href='/projects/#{project._id}') Natrag na projekt
+    
     form(action='/projects/#{project._id}/edit', method='post', enctype='application/x-www-form-urlencoded')
         input(type='hidden', name='_method', value='PUT')
         
@@ -33,3 +37,47 @@ block content
             button(type="submit") Spremi promjene
             |  
             a(href='/projects/#{project._id}') Odustani
+    
+    hr
+    
+    h3 Upravljanje članovima tima
+    
+    if project.clanoviTima && project.clanoviTima.length > 0
+        h4 Trenutni članovi
+        table(border='1', cellpadding='10')
+            thead
+                tr
+                    th Ime
+                    th Prezime
+                    th Email
+                    th Akcije
+            tbody
+                each member in project.clanoviTima
+                    tr
+                        td= member.ime
+                        td= member.prezime
+                        td= member.email
+                        td
+                            form(action='/projects/#{project._id}/members/#{member._id}', method='post', enctype='application/x-www-form-urlencoded', style='display:inline')
+                                input(type='hidden', value='DELETE', name='_method')
+                                button(type='submit', onclick="return confirm('Ukloniti člana?')") Ukloni
+    else
+        p Nema dodanih članova tima.
+    
+    h4 Dodaj člana tima
+    if users && users.length > 0
+        form(action='/projects/#{project._id}/members', method='post')
+            p
+                label(for="userId") Odaberi korisnika:
+                br
+                select(name="userId", required)
+                    option(value="") -- Odaberi korisnika --
+                    each user in users
+                        if user._id.toString() !== project.voditelj._id.toString()
+                            - var isMember = project.clanoviTima.some(function(m) { return m._id.toString() === user._id.toString(); })
+                            if !isMember
+                                option(value=user._id)= user.ime + ' ' + user.prezime + ' (' + user.email + ')'
+            p
+                button(type="submit") Dodaj člana
+    else
+        p Nema dostupnih korisnika za dodavanje.

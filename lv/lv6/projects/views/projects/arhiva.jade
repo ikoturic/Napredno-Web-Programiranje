@@ -1,0 +1,28 @@
+extends ../layout
+
+block content
+    h1= title
+    if projects.length === 0
+        p Nemate arhiviranih projekata.
+    else
+        table(border='1', cellpadding='10')
+            thead
+                tr
+                    th Naziv
+                    th Voditelj
+                    th Cijena
+                    th Datum početka
+                    th Datum završetka
+                    th Status
+                    th Akcije
+            tbody
+                each project in projects
+                    tr
+                        td= project.naziv
+                        td= project.voditelj ? project.voditelj.ime + ' ' + project.voditelj.prezime : 'N/A'
+                        td= project.cijena ? project.cijena + ' €' : 'N/A'
+                        td= project.datumPocetka ? project.datumPocetka.toLocaleDateString() : 'N/A'
+                        td= project.datumZavrsetka ? project.datumZavrsetka.toLocaleDateString() : 'N/A'
+                        td(style='color: gray;') Arhiviran
+                        td
+                            a(href='/projects/#{project._id}') Detalji
